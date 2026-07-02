@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - Adtucon</title>
+
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              roboto: ["Roboto", "sans-serif"],
+            },
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+              dark: "#0f172a",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .btn-primary {
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+      }
+      .input-field:focus {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+      }
+      .input-field.field-error {
+        border-color: #ef4444 !important;
+        background-color: #fef2f2 !important;
+      }
+      .input-field:disabled {
+        cursor: not-allowed;
+        color: #94a3b8;
+      }
+      /* Avatar upload overlay */
+      .avatar-wrap:hover .avatar-overlay {
+        opacity: 1;
+      }
+      .avatar-overlay {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      /* Toast */
+      #toast {
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #toast.hidden-toast {
+        transform: translateY(100px) scale(0.9);
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Tab underline */
+      .tab-btn.active {
+        color: #3b82f6;
+        border-color: #3b82f6;
+      }
+      /* Custom radio */
+      .custom-radio:checked {
+        background-color: #3b82f6;
+        border-color: #3b82f6;
+        box-shadow: inset 0 0 0 3px white;
+      }
+      /* Modal */
+      #delete-modal-backdrop {
+        transition: opacity 0.25s ease;
+      }
+      #delete-modal {
+        transition: all 0.25s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="text-slate-700 bg-slate-50 antialiased overflow-x-hidden min-h-screen"
+  >
+    <!-- Top Navbar (Logged-in state) -->
+    <header class="w-full bg-white border-b border-slate-100 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <a href="/index.html" class="flex-shrink-0 flex items-center">
+            <div
+              class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center mr-3 shadow-md shadow-primary-500/20"
+            >
+              <i class="fa-solid fa-layer-group text-white text-xl"></i>
+            </div>
+            <span class="font-black text-2xl text-dark tracking-tight"
+              >Adtucon</span
+            >
+          </a>
+
+          <nav class="hidden md:flex items-center gap-8">
+            <a
+              href="/dashboard.html"
+              class="text-slate-500 hover:text-primary-500 font-medium transition"
+              >Dashboard</a
+            >
+            <a
+              href="/accounts.html"
+              class="text-slate-500 hover:text-primary-500 font-medium transition"
+              >Ad Accounts</a
+            >
+            <a
+              href="/profile.html"
+              class="text-primary-500 font-bold border-b-2 border-primary-500 pb-1"
+              >Profile</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <button
+              class="w-10 h-10 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-500 transition"
+            >
+              <i class="fa-regular fa-bell"></i>
+            </button>
+            <img
+              src="https://placehold.co/80x80/3b82f6/ffffff?text=JD"
+              alt="Current avatar"
+              class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+              id="nav-avatar"
+            />
+            <button
+              id="logout-btn-nav"
+              class="hidden sm:flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-red-500 transition px-3 py-2 rounded-lg hover:bg-red-50"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Page heading -->
+      <div class="mb-10 flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-black text-dark mb-2">
+            My Profile
+          </h1>
+          <p class="text-slate-500">
+            Manage your personal information and account security.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- ============ 1. IDENTITY AREA ============ -->
+        <div class="lg:col-span-1">
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center sticky top-28"
+          >
+            <div class="avatar-wrap relative w-32 h-32 mx-auto mb-5">
+              <img
+                src="https://placehold.co/200x200/3b82f6/ffffff?text=JD"
+                alt="Profile avatar"
+                id="avatar-preview"
+                class="w-32 h-32 rounded-full object-cover border-4 border-primary-50 shadow-md"
+              />
+              <label
+                for="avatar-input"
+                class="avatar-overlay absolute inset-0 rounded-full bg-dark/60 flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-camera text-white text-2xl"></i>
+              </label>
+              <input
+                type="file"
+                id="avatar-input"
+                accept="image/png, image/jpeg, image/webp"
+                class="hidden"
+              />
+            </div>
+
+            <h2
+              class="text-xl font-black text-dark mb-1"
+              id="display-name-preview"
+            >
+              John Doe
+            </h2>
+
+            <div class="flex items-center justify-center gap-2 mb-1">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-50 text-primary-600 text-xs font-bold uppercase tracking-wider rounded-full"
+              >
+                <i class="fa-solid fa-shield"></i>
+                <span id="role-badge">Member</span>
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">
+              Member since:
+              <span class="font-bold text-slate-500">15/05/2026</span>
+            </p>
+
+            <button
+              id="avatar-upload-btn"
+              class="mt-6 w-full bg-primary-50 text-primary-600 py-2.5 rounded-xl font-bold hover:bg-primary-100 transition text-sm flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-upload"></i> Upload Photo
+            </button>
+            <p class="text-xs text-slate-400 mt-2">
+              PNG, JPG or WEBP. Max 5MB.
+            </p>
+
+            <div class="mt-6 pt-6 border-t border-slate-100">
+              <button
+                id="logout-btn-side"
+                class="w-full flex items-center justify-center gap-2 text-slate-500 hover:text-red-500 hover:bg-red-50 py-2.5 rounded-xl font-bold text-sm transition"
+              >
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Forms -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Tabs -->
+          <div class="flex gap-6 border-b border-slate-200">
+            <button
+              data-tab="info"
+              class="tab-btn active pb-4 font-bold border-b-2 border-transparent text-slate-500 transition"
+            >
+              Personal Information
+            </button>
+            <button
+              data-tab="security"
+              class="tab-btn pb-4 font-bold border-b-2 border-transparent text-slate-500 transition"
+            >
+              Security
+            </button>
+          </div>
+
+          <!-- ============ 2. PERSONAL INFORMATION FORM ============ -->
+          <div
+            id="panel-info"
+            class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8"
+          >
+            <h3 class="text-lg font-black text-dark mb-1">
+              Personal Information
+            </h3>
+            <p class="text-sm text-slate-400 mb-6">
+              Update your display and contact information.
+            </p>
+
+            <form id="info-form" class="space-y-5" novalidate>
+              <!-- Email / Username - Read only -->
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-bold text-dark mb-2"
+                >
+                  Email / Username
+                </label>
+                <div class="relative">
+                  <span
+                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                  >
+                    <i class="fa-regular fa-envelope"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="email"
+                    value="jane.doe@company.com"
+                    disabled
+                    readonly
+                    class="input-field w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed"
+                  />
+                  <span
+                    class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-300"
+                  >
+                    <i class="fa-solid fa-lock"></i>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-2">
+                  Email cannot be changed directly. Contact support if you need
+                  to update your login email.
+                </p>
+              </div>
+
+              <!-- Display Name -->
+              <div>
+                <label
+                  for="displayname"
+                  class="block text-sm font-bold text-dark mb-2"
+                  >Display Name</label
+                >
+                <input
+                  type="text"
+                  id="displayname"
+                  value="Alex99"
+                  placeholder="The name others will see"
+                  class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                />
+                <p
+                  class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                  data-for="displayname"
+                ></p>
+              </div>
+
+              <!-- Full Name -->
+              <div>
+                <label
+                  for="fullname"
+                  class="block text-sm font-bold text-dark mb-2"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="fullname"
+                  value="John Doe"
+                  class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                />
+                <p
+                  class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                  data-for="fullname"
+                ></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Phone -->
+                <div>
+                  <label
+                    for="phone"
+                    class="block text-sm font-bold text-dark mb-2"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    value="0901234567"
+                    placeholder="09xxxxxxxx"
+                    class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                  />
+                  <p
+                    class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                    data-for="phone"
+                  ></p>
+                </div>
+
+                <!-- Date of Birth -->
+                <div>
+                  <label
+                    for="dob"
+                    class="block text-sm font-bold text-dark mb-2"
+                    >Date of Birth</label
+                  >
+                  <input
+                    type="date"
+                    id="dob"
+                    value="1999-05-20"
+                    class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                  />
+                  <p
+                    class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                    data-for="dob"
+                  ></p>
+                </div>
+              </div>
+
+              <!-- Gender -->
+              <div>
+                <label class="block text-sm font-bold text-dark mb-3"
+                  >Gender</label
+                >
+                <div class="flex flex-wrap gap-6">
+                  <label
+                    class="flex items-center gap-2 cursor-pointer select-none"
+                  >
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="male"
+                      checked
+                      class="custom-radio appearance-none w-4 h-4 rounded-full border-2 border-slate-300 cursor-pointer"
+                    />
+                    <span class="text-sm text-slate-600">Male</span>
+                  </label>
+                  <label
+                    class="flex items-center gap-2 cursor-pointer select-none"
+                  >
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="female"
+                      class="custom-radio appearance-none w-4 h-4 rounded-full border-2 border-slate-300 cursor-pointer"
+                    />
+                    <span class="text-sm text-slate-600">Female</span>
+                  </label>
+                  <label
+                    class="flex items-center gap-2 cursor-pointer select-none"
+                  >
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="other"
+                      class="custom-radio appearance-none w-4 h-4 rounded-full border-2 border-slate-300 cursor-pointer"
+                    />
+                    <span class="text-sm text-slate-600">Other</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="pt-2 border-t border-slate-100">
+                <label class="block text-sm font-bold text-dark mb-3 mt-5"
+                  >Address</label
+                >
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                  <div>
+                    <label
+                      for="province"
+                      class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wider"
+                    >
+                      Province / City
+                    </label>
+                    <select
+                      id="province"
+                      class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                    >
+                      <option value="">Select Province/City</option>
+                      <option value="hanoi" selected>Hanoi</option>
+                      <option value="hcm">Ho Chi Minh City</option>
+                      <option value="danang">Da Nang</option>
+                      <option value="haiphong">Hai Phong</option>
+                      <option value="cantho">Can Tho</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="district"
+                      class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wider"
+                    >
+                      District
+                    </label>
+                    <select
+                      id="district"
+                      class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                    >
+                      <option value="">Select District</option>
+                      <option value="haibatrung" selected>Hai Ba Trung</option>
+                      <option value="dongda">Dong Da</option>
+                      <option value="caugiay">Cau Giay</option>
+                      <option value="hoankiem">Hoan Kiem</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="address"
+                    class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wider"
+                  >
+                    Detailed Address
+                  </label>
+                  <textarea
+                    id="address"
+                    rows="3"
+                    placeholder="House number, street, ward..."
+                    class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all resize-none"
+                  >
+123 Pho Hue Street, Ngo Thi Nham Ward</textarea
+                  >
+                  <p
+                    class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                    data-for="address"
+                  ></p>
+                </div>
+              </div>
+
+              <!-- ============ 4. ACTION BUTTONS (info form) ============ -->
+              <div
+                class="flex justify-end gap-3 pt-4 border-t border-slate-100"
+              >
+                <button
+                  type="button"
+                  id="reset-info-btn"
+                  class="px-6 py-3 rounded-xl font-bold text-slate-500 hover:bg-slate-50 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="bg-primary-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-primary-600 btn-primary shadow-lg shadow-primary-500/30 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-check"></i> Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ============ 3. SECURITY AREA ============ -->
+          <div
+            id="panel-security"
+            class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 hidden"
+          >
+            <h3 class="text-lg font-black text-dark mb-1">Change Password</h3>
+            <p class="text-sm text-slate-400 mb-6">
+              For account security, use a strong password you haven't used
+              elsewhere.
+            </p>
+            <form id="security-form" class="space-y-5" novalidate>
+              <!-- Current Password -->
+              <div>
+                <label
+                  for="current-password"
+                  class="block text-sm font-bold text-dark mb-2"
+                >
+                  Current Password
+                </label>
+                <div class="relative">
+                  <span
+                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                  >
+                    <i class="fa-solid fa-key"></i>
+                  </span>
+                  <input
+                    type="password"
+                    id="current-password"
+                    placeholder="••••••••"
+                    class="input-field w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-primary-500 transition"
+                    data-target="current-password"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <p
+                  class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                  data-for="current-password"
+                ></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- New Password -->
+                <div>
+                  <label
+                    for="new-password"
+                    class="block text-sm font-bold text-dark mb-2"
+                    >New Password</label
+                  >
+                  <div class="relative">
+                    <span
+                      class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                    >
+                      <i class="fa-solid fa-key"></i>
+                    </span>
+                    <input
+                      type="password"
+                      id="new-password"
+                      placeholder="••••••••"
+                      class="input-field w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-pw absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-primary-500 transition"
+                      data-target="new-password"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                  <p
+                    class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                    data-for="new-password"
+                  ></p>
+                </div>
+
+                <!-- Confirm New Password -->
+                <div>
+                  <label
+                    for="confirm-new-password"
+                    class="block text-sm font-bold text-dark mb-2"
+                  >
+                    Confirm New Password
+                  </label>
+                  <div class="relative">
+                    <span
+                      class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                    >
+                      <i class="fa-solid fa-key"></i>
+                    </span>
+                    <input
+                      type="password"
+                      id="confirm-new-password"
+                      placeholder="••••••••"
+                      class="input-field w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-pw absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-primary-500 transition"
+                      data-target="confirm-new-password"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                  <p
+                    class="hidden text-sm text-red-500 font-medium mt-2 field-error-msg"
+                    data-for="confirm-new-password"
+                  ></p>
+                </div>
+              </div>
+
+              <div
+                class="flex justify-end gap-3 pt-4 border-t border-slate-100"
+              >
+                <button
+                  type="submit"
+                  class="bg-primary-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-primary-600 btn-primary shadow-lg shadow-primary-500/30 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-check"></i> Update Password
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ============ 4. DANGER ZONE (Delete Account) ============ -->
+          <div class="bg-white rounded-2xl shadow-sm border border-red-100 p-8">
+            <h3
+              class="text-lg font-black text-red-500 mb-1 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-triangle-exclamation"></i> Danger Zone
+            </h3>
+            <p class="text-sm text-slate-400 mb-6">
+              Deleting your account will permanently remove all your data from
+              the system. This action cannot be undone.
+            </p>
+            <button
+              id="delete-account-btn"
+              class="bg-white text-red-500 border-2 border-red-200 px-6 py-3 rounded-xl font-bold hover:bg-red-500 hover:text-white hover:border-red-500 transition-all flex items-center gap-2"
+            >
+              <i class="fa-solid fa-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div
+      id="delete-modal-backdrop"
+      class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center px-4"
+    >
+      <div
+        id="delete-modal"
+        class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8"
+      >
+        <div
+          class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-5"
+        >
+          <i class="fa-solid fa-triangle-exclamation text-2xl text-red-500"></i>
+        </div>
+        <h3 class="text-2xl font-black text-dark mb-2">Delete Account?</h3>
+        <p class="text-slate-500 mb-6">
+          This will permanently delete your account and all related data. You
+          cannot undo this after confirming. Type
+          <strong class="text-dark">DELETE</strong> to confirm.
+        </p>
+        <input
+          type="text"
+          id="delete-confirm-input"
+          placeholder="Type DELETE to confirm"
+          class="input-field w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-dark focus:outline-none focus:border-red-400 focus:bg-white transition-all mb-6"
+        />
+        <div class="flex gap-3">
+          <button
+            id="delete-cancel-btn"
+            class="flex-1 px-6 py-3 rounded-xl font-bold text-slate-500 hover:bg-slate-50 border border-slate-200 transition"
+          >
+            Cancel
+          </button>
+          <button
+            id="delete-confirm-btn"
+            disabled
+            class="flex-1 bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Delete Permanently
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div
+      id="toast"
+      class="hidden-toast fixed bottom-8 right-8 bg-dark text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 z-50"
+    >
+      <i
+        class="fa-solid fa-circle-check text-green-400 text-lg"
+        id="toast-icon"
+      ></i>
+      <span id="toast-message" class="font-medium"
+        >Changes saved successfully.</span
+      >
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // ---------- Tabs ----------
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const panels = {
+          info: document.getElementById("panel-info"),
+          security: document.getElementById("panel-security"),
+        };
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            tabButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            Object.entries(panels).forEach(([key, panel]) => {
+              panel.classList.toggle("hidden", key !== btn.dataset.tab);
+            });
+          });
+        });
+
+        // ---------- Toast helper ----------
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+        const toastIcon = document.getElementById("toast-icon");
+        let toastTimer;
+        function showToast(message, isError = false) {
+          toastMessage.textContent = message;
+          toastIcon.className = isError
+            ? "fa-solid fa-circle-exclamation text-red-400 text-lg"
+            : "fa-solid fa-circle-check text-green-400 text-lg";
+          toast.classList.remove("hidden-toast");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(
+            () => toast.classList.add("hidden-toast"),
+            3000,
+          );
+        }
+
+        // ---------- Avatar upload ----------
+        const avatarInput = document.getElementById("avatar-input");
+        const avatarPreview = document.getElementById("avatar-preview");
+        const navAvatar = document.getElementById("nav-avatar");
+        const avatarUploadBtn = document.getElementById("avatar-upload-btn");
+
+        avatarUploadBtn.addEventListener("click", () => avatarInput.click());
+
+        avatarInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          if (!file.type.startsWith("image/")) {
+            showToast("Please select a valid image file.", true);
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            showToast("Image size must be under 5MB.", true);
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            avatarPreview.src = ev.target.result;
+            navAvatar.src = ev.target.result;
+            showToast("Avatar updated successfully.");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // ---------- Field error helpers ----------
+        function showError(input, message) {
+          input.classList.add("field-error");
+          const msgEl = document.querySelector(
+            `.field-error-msg[data-for="${input.id}"]`,
+          );
+          if (msgEl) {
+            msgEl.textContent = message;
+            msgEl.classList.remove("hidden");
+          }
+        }
+        function clearError(input) {
+          input.classList.remove("field-error");
+          const msgEl = document.querySelector(
+            `.field-error-msg[data-for="${input.id}"]`,
+          );
+          if (msgEl) {
+            msgEl.textContent = "";
+            msgEl.classList.add("hidden");
+          }
+        }
+
+        // ---------- Personal info form ----------
+        const infoForm = document.getElementById("info-form");
+        const displaynameInput = document.getElementById("displayname");
+        const fullnameInput = document.getElementById("fullname");
+        const phoneInput = document.getElementById("phone");
+        const dobInput = document.getElementById("dob");
+        const addressInput = document.getElementById("address");
+        const displayNamePreview = document.getElementById(
+          "display-name-preview",
+        );
+
+        [
+          displaynameInput,
+          fullnameInput,
+          phoneInput,
+          dobInput,
+          addressInput,
+        ].forEach((input) => {
+          input.addEventListener("input", () => clearError(input));
+        });
+
+        // Snapshot original values for Cancel button
+        const originalValues = {};
+        function snapshotForm() {
+          infoForm.querySelectorAll("input, textarea, select").forEach((el) => {
+            if (el.type === "radio") {
+              originalValues[el.name + ":" + el.value] = el.checked;
+            } else {
+              originalValues[el.id] = el.value;
+            }
+          });
+        }
+        snapshotForm();
+
+        document
+          .getElementById("reset-info-btn")
+          .addEventListener("click", () => {
+            infoForm
+              .querySelectorAll("input, textarea, select")
+              .forEach((el) => {
+                if (el.disabled) return;
+                if (el.type === "radio") {
+                  el.checked =
+                    originalValues[el.name + ":" + el.value] || false;
+                } else {
+                  el.value = originalValues[el.id] ?? el.value;
+                }
+              });
+            [
+              displaynameInput,
+              fullnameInput,
+              phoneInput,
+              dobInput,
+              addressInput,
+            ].forEach(clearError);
+            showToast("Original information restored.");
+          });
+
+        infoForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          let isValid = true;
+          [
+            displaynameInput,
+            fullnameInput,
+            phoneInput,
+            dobInput,
+            addressInput,
+          ].forEach(clearError);
+
+          if (!displaynameInput.value.trim()) {
+            showError(displaynameInput, "Please enter a display name.");
+            isValid = false;
+          }
+
+          if (!fullnameInput.value.trim()) {
+            showError(fullnameInput, "Please enter your full name.");
+            isValid = false;
+          } else if (fullnameInput.value.trim().length < 2) {
+            showError(
+              fullnameInput,
+              "Full name must be at least 2 characters.",
+            );
+            isValid = false;
+          }
+
+          const phoneRegex = /^(0|\+84)[0-9]{9,10}$/;
+          if (!phoneInput.value.trim()) {
+            showError(phoneInput, "Please enter your phone number.");
+            isValid = false;
+          } else if (
+            !phoneRegex.test(phoneInput.value.trim().replace(/\s/g, ""))
+          ) {
+            showError(
+              phoneInput,
+              "Invalid phone number format (e.g. 0901234567).",
+            );
+            isValid = false;
+          }
+
+          if (dobInput.value) {
+            const dobDate = new Date(dobInput.value);
+            const today = new Date();
+            let age = today.getFullYear() - dobDate.getFullYear();
+            if (dobDate > today) {
+              showError(dobInput, "Invalid date of birth.");
+              isValid = false;
+            } else if (age < 13) {
+              showError(dobInput, "You must be at least 13 years old.");
+              isValid = false;
+            }
+          }
+
+          if (!isValid) return;
+
+          displayNamePreview.textContent = displaynameInput.value.trim();
+          snapshotForm();
+          showToast("Personal information updated successfully.");
+        });
+
+        // ---------- Password show/hide toggles ----------
+        document.querySelectorAll(".toggle-pw").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.target);
+            const icon = btn.querySelector("i");
+            const isPassword = target.getAttribute("type") === "password";
+            target.setAttribute("type", isPassword ? "text" : "password");
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+          });
+        });
+
+        // ---------- Security form ----------
+        const securityForm = document.getElementById("security-form");
+        const currentPasswordInput =
+          document.getElementById("current-password");
+        const newPasswordInput = document.getElementById("new-password");
+        const confirmNewPasswordInput = document.getElementById(
+          "confirm-new-password",
+        );
+
+        [
+          currentPasswordInput,
+          newPasswordInput,
+          confirmNewPasswordInput,
+        ].forEach((input) => {
+          input.addEventListener("input", () => clearError(input));
+        });
+
+        securityForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          let isValid = true;
+          [
+            currentPasswordInput,
+            newPasswordInput,
+            confirmNewPasswordInput,
+          ].forEach(clearError);
+
+          if (!currentPasswordInput.value) {
+            showError(
+              currentPasswordInput,
+              "Please enter your current password.",
+            );
+            isValid = false;
+          }
+
+          const newPw = newPasswordInput.value;
+          if (!newPw) {
+            showError(newPasswordInput, "Please enter a new password.");
+            isValid = false;
+          } else if (newPw.length < 8) {
+            showError(
+              newPasswordInput,
+              "Password must be at least 8 characters long.",
+            );
+            isValid = false;
+          } else {
+            let score = 0;
+            if (newPw.length >= 8) score++;
+            if (/[A-Z]/.test(newPw) && /[a-z]/.test(newPw)) score++;
+            if (/\d/.test(newPw)) score++;
+            if (/[^A-Za-z0-9]/.test(newPw)) score++;
+            if (score < 2) {
+              showError(
+                newPasswordInput,
+                "Password is too weak. Combine uppercase, lowercase, numbers, or special characters.",
+              );
+              isValid = false;
+            }
+          }
+
+          if (
+            newPw &&
+            currentPasswordInput.value &&
+            newPw === currentPasswordInput.value
+          ) {
+            showError(
+              newPasswordInput,
+              "New password must be different from current password.",
+            );
+            isValid = false;
+          }
+
+          if (!confirmNewPasswordInput.value) {
+            showError(
+              confirmNewPasswordInput,
+              "Please confirm your new password.",
+            );
+            isValid = false;
+          } else if (confirmNewPasswordInput.value !== newPw) {
+            showError(confirmNewPasswordInput, "Passwords do not match.");
+            isValid = false;
+          }
+
+          if (!isValid) return;
+
+          securityForm.reset();
+          showToast("Password updated successfully.");
+        });
+
+        // ---------- Logout ----------
+        function handleLogout() {
+          // Placeholder: clear auth token / session here
+          showToast("Logging out...");
+          setTimeout(() => {
+            window.location.href = "/index.html";
+          }, 800);
+        }
+        document
+          .getElementById("logout-btn-nav")
+          .addEventListener("click", handleLogout);
+        document
+          .getElementById("logout-btn-side")
+          .addEventListener("click", handleLogout);
+
+        // ---------- Delete account modal ----------
+        const deleteBtn = document.getElementById("delete-account-btn");
+        const deleteBackdrop = document.getElementById("delete-modal-backdrop");
+        const deleteCancelBtn = document.getElementById("delete-cancel-btn");
+        const deleteConfirmBtn = document.getElementById("delete-confirm-btn");
+        const deleteConfirmInput = document.getElementById(
+          "delete-confirm-input",
+        );
+
+        function openDeleteModal() {
+          deleteBackdrop.classList.remove("hidden");
+          deleteConfirmInput.value = "";
+          deleteConfirmBtn.disabled = true;
+        }
+        function closeDeleteModal() {
+          deleteBackdrop.classList.add("hidden");
+        }
+
+        deleteBtn.addEventListener("click", openDeleteModal);
+        deleteCancelBtn.addEventListener("click", closeDeleteModal);
+        deleteBackdrop.addEventListener("click", (e) => {
+          if (e.target === deleteBackdrop) closeDeleteModal();
+        });
+
+        deleteConfirmInput.addEventListener("input", () => {
+          deleteConfirmBtn.disabled =
+            deleteConfirmInput.value.trim() !== "DELETE";
+        });
+
+        deleteConfirmBtn.addEventListener("click", () => {
+          if (deleteConfirmInput.value.trim() !== "DELETE") return;
+          closeDeleteModal();
+          showToast("Account deleted. Redirecting...");
+          setTimeout(() => {
+            window.location.href = "/index.html";
+          }, 1200);
+        });
+      });
+    </script>
+  </body>
+</html>
